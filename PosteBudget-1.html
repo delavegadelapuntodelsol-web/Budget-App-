@@ -1,0 +1,1450 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#0C1719" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Budget" />
+<title>Poste Budget</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMwQzE3MTkiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ0MTQ5IiBzdHJva2Utd2lkdGg9IjM0Ii8+CiAgPHBhdGggZD0iTTI1NiAxMDYgYTE1MCAxNTAgMCAwIDEgMTMwIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNGMkE5M0IiIHN0cm9rZS13aWR0aD0iMzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iNDYiIGZpbGw9IiM0NkMwOEEiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjI3NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjU2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEMxNzE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7igqw8L3RleHQ+Cjwvc3ZnPgo=" />
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMwQzE3MTkiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ0MTQ5IiBzdHJva2Utd2lkdGg9IjM0Ii8+CiAgPHBhdGggZD0iTTI1NiAxMDYgYTE1MCAxNTAgMCAwIDEgMTMwIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNGMkE5M0IiIHN0cm9rZS13aWR0aD0iMzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iNDYiIGZpbGw9IiM0NkMwOEEiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjI3NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjU2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEMxNzE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7igqw8L3RleHQ+Cjwvc3ZnPgo=" />
+<style>
+  html, body, #root { height: 100%; margin: 0; background: #0C1719; }
+  #boot { color: #82A0A4; font-family: system-ui, sans-serif; text-align: center; padding-top: 40vh; }
+  #err { color:#F0A39C; font-family:ui-monospace,monospace; font-size:12px; padding:18px; white-space:pre-wrap; line-height:1.5; }
+</style>
+<script>
+  // Affiche toute erreur à l'écran au lieu d'un écran vide
+  window.addEventListener("error", function (e) {
+    var r = document.getElementById("root");
+    if (r) r.innerHTML = '<div id="err">⚠️ Erreur au démarrage :\n' +
+      ((e && (e.message || (e.error && e.error.message))) || "inconnue") +
+      '\n\nSi c\'est un souci réseau, vérifie ta connexion ou change d\'hébergeur (GitHub Pages).</div>';
+  });
+  // Manifest injecté (installable sans fichier séparé)
+  try {
+    var mf = { name: "Poste Budget", short_name: "Budget", lang: "fr", start_url: ".", scope: ".",
+      display: "standalone", orientation: "portrait", background_color: "#0C1719", theme_color: "#0C1719",
+      icons: [{ src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9IiMwQzE3MTkiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjQ0MTQ5IiBzdHJva2Utd2lkdGg9IjM0Ii8+CiAgPHBhdGggZD0iTTI1NiAxMDYgYTE1MCAxNTAgMCAwIDEgMTMwIDc1IiBmaWxsPSJub25lIiBzdHJva2U9IiNGMkE5M0IiIHN0cm9rZS13aWR0aD0iMzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iNDYiIGZpbGw9IiM0NkMwOEEiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjI3NiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjU2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEMxNzE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7igqw8L3RleHQ+Cjwvc3ZnPgo=", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }] };
+    var bl = new Blob([JSON.stringify(mf)], { type: "application/manifest+json" });
+    var ln = document.createElement("link"); ln.rel = "manifest"; ln.href = URL.createObjectURL(bl);
+    document.head.appendChild(ln);
+  } catch (e) {}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+<div id="root"><div id="boot">Chargement…</div></div>
+<script>
+  // Vérifie que les briques sont bien chargées avant de compiler l'app
+  window.addEventListener("load", function () {
+    if (typeof React === "undefined" || typeof ReactDOM === "undefined" || typeof Babel === "undefined") {
+      var r = document.getElementById("root");
+      if (r) r.innerHTML = '<div id="err">⚠️ Les composants n\'ont pas pu se charger (React/Babel).\nC\'est presque toujours l\'hébergeur qui bloque les scripts.\nEssaie GitHub Pages ou Netlify Drop.</div>';
+    }
+  });
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo, useRef } = React;
+
+// ─────────────────────────────────────────────────────────────
+//  POSTE DE CONTRÔLE — cockpit budget perso
+//  Reste à vivre · provisions · enveloppes · matelas · historique
+// ─────────────────────────────────────────────────────────────
+
+const eur = (n) =>
+  new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR",
+    maximumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(isFinite(n) ? n : 0);
+const eur0 = (n) =>
+  new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR",
+    maximumFractionDigits: 0 }).format(isFinite(n) ? n : 0);
+
+const uid = () => Math.random().toString(36).slice(2, 9);
+const parseNum = (s) => {
+  const v = parseFloat(String(s).replace(/\s/g, "").replace(",", "."));
+  return isNaN(v) ? 0 : v;
+};
+const pad2 = (n) => String(n).padStart(2, "0");
+const mkey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}`;
+const monthDiff = (a, b) => {
+  const [ay, am] = a.split("-").map(Number);
+  const [by, bm] = b.split("-").map(Number);
+  return (by - ay) * 12 + (bm - am);
+};
+const labelMonth = (k) => {
+  const [y, m] = k.split("-").map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+};
+const todayInput = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const isoToInput = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const inputToISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d, 12, 0, 0).toISOString(); };
+
+// ── stockage persistant (fallback mémoire si indispo) ──────────
+const store = {
+  async get(k) {
+    try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : null; } catch (_) { return null; }
+  },
+  async set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+  },
+};
+
+// Coalesce les écritures rapides (frappe au clavier) pour éviter le rate-limit storage
+const saveTimers = {};
+const debouncedSet = (key, value, delay = 500) => {
+  clearTimeout(saveTimers[key]);
+  saveTimers[key] = setTimeout(() => store.set(key, value), delay);
+};
+
+const DEFAUT_REVENUS = [
+  { id: uid(), label: "Salaire SERIS", montant: 0 },
+  { id: uid(), label: "APL", montant: 0 },
+  { id: uid(), label: "Prime d'activité", montant: 0 },
+];
+const DEFAUT_CHARGES = [
+  { id: uid(), label: "Loyer", montant: 0 },
+  { id: uid(), label: "Crédit", montant: 0 },
+  { id: uid(), label: "Assurances", montant: 0 },
+  { id: uid(), label: "Énergie / eau", montant: 0 },
+  { id: uid(), label: "Téléphone / box", montant: 0 },
+  { id: uid(), label: "Pension enfants", montant: 0 },
+];
+
+const CATS = [
+  { id: "courses", label: "Courses", color: "#5BB98C" },
+  { id: "essence", label: "Essence", color: "#E0A33A" },
+  { id: "enfants", label: "Enfants", color: "#5C9DD6" },
+  { id: "weekend", label: "Week-end", color: "#46BFC0" },
+  { id: "maison", label: "Maison", color: "#B07FD0" },
+  { id: "sorties", label: "Sorties", color: "#E8736B" },
+  { id: "divers", label: "Divers", color: "#8AA0A4" },
+];
+const catOf = (id) => CATS.find((c) => c.id === id) || CATS.find((c) => c.id === "divers");
+
+// ── lecture de ticket par l'IA ──────────────────────────────
+const toJpegB64 = (file) =>
+  new Promise((res, rej) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1600;
+      let w = img.width, h = img.height;
+      if (w > max || h > max) { const r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", 0.85).split(",")[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("img")); };
+    img.src = url;
+  });
+
+async function analyserTicket(b64) {
+  const { data } = await Tesseract.recognize(`data:image/jpeg;base64,${b64}`, "fra");
+  return parseTicket(data && data.text ? data.text : "");
+}
+
+function parseTicket(text) {
+  const lines = text.split(/\n/).map((l) => l.trim()).filter(Boolean);
+  const amountRe = /(\d{1,4}[.,]\d{2})/g;
+  const toNum = (x) => parseFloat(x.replace(",", "."));
+  const isTotal = (l) => /(net\s*a\s*payer|montant\s*d[u\u00fb]|total\s*t\.?t\.?c|^total\b|\btotal\b|\ba\s*payer\b)/i.test(l) && !/sous[-\s]*total|tva/i.test(l);
+  let montant = 0;
+  for (const l of lines) { if (isTotal(l)) { const m = l.match(amountRe); if (m && m.length) montant = toNum(m[m.length - 1]); } }
+  if (!montant) { const all = (text.match(amountRe) || []).map(toNum); if (all.length) montant = Math.max.apply(null, all); }
+  let date = null;
+  const dm = text.match(/(\d{2})[\/.\-](\d{2})[\/.\-](\d{2,4})/);
+  if (dm) { let y = dm[3]; if (y.length === 2) y = "20" + y; date = y + "-" + dm[2] + "-" + dm[1]; }
+  let marchand = "";
+  for (const l of lines) { if (l.replace(/[^A-Za-z\u00C0-\u00ff]/g, "").length >= 3) { marchand = l.replace(/\s{2,}/g, " ").slice(0, 30); break; } }
+  const T = text.toUpperCase();
+  const has = (arr) => arr.some((w) => T.indexOf(w) !== -1);
+  let categorie = "courses";
+  if (has(["CARBURANT", "GAZOLE", "GASOIL", "SP95", "SP98", "E10", "STATION", "TOTALENERGIES", "ESSO"])) categorie = "essence";
+  else if (has(["PHARMACIE", "PARAPHARM"])) categorie = "divers";
+  else if (has(["RESTAURANT", "BRASSERIE", "MCDO", "MCDONALD", "BURGER", "KEBAB", "PIZZ", "TACOS"])) categorie = "sorties";
+  else if (has(["BRICO", "LEROY", "CASTORAMA", "IKEA", "CONFORAMA", "DECATHLON", "ACTION"])) categorie = "maison";
+  else if (has(["LIDL", "ALDI", "CARREFOUR", "LECLERC", "INTERMARCHE", "AUCHAN", "CASINO", "MONOPRIX", "SUPER U", "HYPER U", "PICARD", "BIOCOOP", "FRANPRIX"])) categorie = "courses";
+  return { montant: montant || 0, marchand: marchand, date: date, categorie: categorie };
+}
+
+// ─────────────────────────────────────────────────────────────
+function PosteBudget() {
+  const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState("board");
+  const [revenus, setRevenus] = useState([]);
+  const [charges, setCharges] = useState([]);
+  const [depenses, setDepenses] = useState([]);
+  const [matelas, setMatelas] = useState({ objectif: 0, cumul: 0, mensualite: 0 });
+  const [provisions, setProvisions] = useState([]);
+  const [budgets, setBudgets] = useState({});
+  const [envMode, setEnvMode] = useState(false);
+  const [history, setHistory] = useState({});
+  const [remboursements, setRemboursements] = useState([]);
+  const [solde, setSolde] = useState({ montant: 0, date: "", decouvert: 0, revenusAVenir: 0, chargesAVenir: 0 });
+  const [bilanSeen, setBilanSeen] = useState("");
+  const ready = useRef(false);
+
+  useEffect(() => {
+    (async () => {
+      const cfg = await store.get("budget:config");
+      const dep = (await store.get("budget:depenses")) || [];
+      const remb = (await store.get("budget:remboursements")) || [];
+      const plan = (await store.get("budget:plan")) || {};
+      let hist = (await store.get("budget:history")) || {};
+      let meta = (await store.get("budget:meta")) || {};
+      const sld = (await store.get("budget:solde")) || { montant: 0, date: "", decouvert: 0, revenusAVenir: 0, chargesAVenir: 0 };
+      const bseen = (await store.get("budget:bilanSeen")) || "";
+
+      const rev = (cfg && cfg.revenus) || DEFAUT_REVENUS;
+      const chg = (cfg && cfg.charges) || DEFAUT_CHARGES;
+      let mat = plan.matelas || { objectif: 0, cumul: 0, mensualite: 0 };
+      let prov = plan.provisions || [];
+      const bud = plan.budgets || {};
+      const em = plan.enveloppesMode !== undefined ? plan.enveloppesMode : false;
+
+      const now = new Date();
+      const ck = mkey(now);
+      const totalRev = rev.reduce((s, r) => s + (parseNum(r.montant)), 0);
+      const totalChg = chg.reduce((s, c) => s + (parseNum(c.montant)), 0);
+
+      let changed = false;
+      if (!meta.lastAccrual) { meta.lastAccrual = ck; changed = true; }
+      else {
+        const steps = monthDiff(meta.lastAccrual, ck);
+        if (steps > 0) {
+          prov = prov.map((p) => {
+            let c = (p.cumul || 0) + (p.mensualite || 0) * steps;
+            if (p.objectif > 0) c = Math.min(c, p.objectif);
+            return { ...p, cumul: c };
+          });
+          let mc = (mat.cumul || 0) + (mat.mensualite || 0) * steps;
+          if (mat.objectif > 0) mc = Math.min(mc, mat.objectif);
+          mat = { ...mat, cumul: mc };
+          meta.lastAccrual = ck; changed = true;
+        }
+      }
+
+      const byMonth = {};
+      dep.forEach((d) => { const k = mkey(new Date(d.date)); byMonth[k] = (byMonth[k] || 0) + parseNum(d.montant); });
+      const rByMonth = {};
+      remb.forEach((r) => { const k = mkey(new Date(r.date)); rByMonth[k] = (rByMonth[k] || 0) + parseNum(r.montant); });
+      Object.keys(byMonth).forEach((k) => {
+        if (k < ck && !hist[k]) { hist[k] = { revenus: totalRev, charges: totalChg, depense: byMonth[k] - (rByMonth[k] || 0) }; changed = true; }
+      });
+
+      setRevenus(rev); setCharges(chg); setDepenses(dep); setRemboursements(remb);
+      setMatelas(mat); setProvisions(prov); setBudgets(bud); setEnvMode(em); setHistory(hist);
+      setSolde(sld); setBilanSeen(bseen);
+      setLoading(false);
+
+      if (changed) {
+        await store.set("budget:plan", { matelas: mat, provisions: prov, budgets: bud, enveloppesMode: em });
+        await store.set("budget:history", hist);
+        await store.set("budget:meta", meta);
+      }
+      setTimeout(() => (ready.current = true), 60);
+    })();
+  }, []);
+
+  useEffect(() => { if (ready.current) debouncedSet("budget:config", { revenus, charges }); }, [revenus, charges]);
+  useEffect(() => { if (ready.current) debouncedSet("budget:depenses", depenses); }, [depenses]);
+  useEffect(() => { if (ready.current) debouncedSet("budget:remboursements", remboursements); }, [remboursements]);
+  useEffect(() => { if (ready.current) debouncedSet("budget:plan", { matelas, provisions, budgets, enveloppesMode: envMode }); }, [matelas, provisions, budgets, envMode]);
+  useEffect(() => { if (ready.current) debouncedSet("budget:history", history); }, [history]);
+  useEffect(() => { if (ready.current) debouncedSet("budget:solde", solde); }, [solde]);
+  useEffect(() => { if (ready.current) debouncedSet("budget:bilanSeen", bilanSeen); }, [bilanSeen]);
+
+  const now = new Date();
+  const calc = useMemo(() => {
+    const y = now.getFullYear(), m = now.getMonth();
+    const ck = mkey(now);
+    const joursMois = new Date(y, m + 1, 0).getDate();
+    const jour = now.getDate();
+    const joursEcoules = jour;
+    const joursRestants = joursMois - jour + 1;
+
+    const totalRevenus = revenus.reduce((s, r) => s + parseNum(r.montant), 0);
+    const totalCharges = charges.reduce((s, c) => s + parseNum(c.montant), 0);
+    const engagements = provisions.reduce((s, p) => s + (p.mensualite || 0), 0) + (matelas.mensualite || 0);
+    const enveloppe = totalRevenus - totalCharges - engagements;
+
+    const moisCourant = depenses.filter((d) => mkey(new Date(d.date)) === ck);
+    const depense = moisCourant.reduce((s, d) => s + parseNum(d.montant), 0);
+
+    const rembCourant = remboursements.filter((r) => mkey(new Date(r.date)) === ck);
+    const remboursement = rembCourant.reduce((s, r) => s + parseNum(r.montant), 0);
+    const rembParCat = {};
+    rembCourant.forEach((r) => { if (r.categorie) rembParCat[r.categorie] = (rembParCat[r.categorie] || 0) + parseNum(r.montant); });
+    const depenseNette = depense - remboursement;
+
+    const reste = enveloppe - depenseNette;
+    const parJour = joursRestants > 0 ? Math.max(0, reste) / joursRestants : 0;
+    const rythmeConseille = enveloppe > 0 ? (enveloppe * joursEcoules) / joursMois : 0;
+    const projection = joursEcoules > 0 ? (depenseNette / joursEcoules) * joursMois : 0;
+    const resteProjete = enveloppe - projection;
+
+    let etat = "vert";
+    if (enveloppe <= 0) etat = "structurel";
+    else if (reste < 0) etat = "rouge";
+    else if (depenseNette > rythmeConseille || resteProjete < 0) etat = "orange";
+
+    const parCat = {};
+    moisCourant.forEach((d) => { parCat[d.categorie] = (parCat[d.categorie] || 0) + parseNum(d.montant); });
+
+    const epargne = (matelas.cumul || 0) + provisions.reduce((s, p) => s + (p.cumul || 0), 0);
+
+    // jour de bascule : date à laquelle le reste à vivre atteint 0 au rythme actuel
+    const dailyPace = joursEcoules > 0 ? depenseNette / joursEcoules : 0;
+    let basculeDate = null, tientLeMois = true, joursTenables = Infinity;
+    if (reste <= 0) { basculeDate = now; tientLeMois = false; joursTenables = 0; }
+    else if (dailyPace > 0) {
+      joursTenables = reste / dailyPace;
+      if (joursTenables < joursRestants - 0.0001) {
+        tientLeMois = false;
+        const d = new Date(now); d.setDate(d.getDate() + Math.floor(joursTenables)); basculeDate = d;
+      }
+    }
+
+    return { y, m, ck, joursMois, joursRestants, joursEcoules, totalRevenus, totalCharges,
+      engagements, enveloppe, depense, remboursement, rembParCat, depenseNette, reste, parJour,
+      rythmeConseille, projection, resteProjete, etat, moisCourant, parCat, epargne,
+      dailyPace, basculeDate, tientLeMois, joursTenables };
+  }, [revenus, charges, depenses, remboursements, matelas, provisions, now.getDate()]);
+
+  const moisLabel = now.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+
+  if (loading) {
+    return (<div className="pb-root"><Styles /><div className="pb-loading">Initialisation du poste…</div></div>);
+  }
+
+  return (
+    <div className="pb-root">
+      <Styles />
+      <div className="pb-shell">
+        <header className="pb-head">
+          <div>
+            <div className="pb-eyebrow">POSTE DE CONTRÔLE · BUDGET</div>
+            <div className="pb-month">{moisLabel}</div>
+          </div>
+          <Lamp etat={calc.etat} />
+        </header>
+
+        <nav className="pb-tabs">
+          {[["board","Tableau"],["depenses","Dépenses"],["remb","Remb."],["objectifs","Objectifs"],["histo","Historique"],["reglages","Réglages"]].map(([k,l]) => (
+            <button key={k} className={"pb-tab" + (tab === k ? " on" : "")} onClick={() => setTab(k)}>{l}</button>
+          ))}
+        </nav>
+
+        {tab === "board" && (
+          <Board calc={calc} depenses={depenses} setDepenses={setDepenses}
+            solde={solde} setSolde={setSolde} history={history} bilanSeen={bilanSeen} setBilanSeen={setBilanSeen} setTab={setTab} />
+        )}
+        {tab === "depenses" && (
+          <Depenses calc={calc} depenses={depenses} setDepenses={setDepenses} budgets={budgets} />
+        )}
+        {tab === "remb" && (
+          <Remboursements calc={calc} remboursements={remboursements} setRemboursements={setRemboursements} />
+        )}
+        {tab === "objectifs" && (
+          <Objectifs calc={calc} matelas={matelas} setMatelas={setMatelas}
+            provisions={provisions} setProvisions={setProvisions} budgets={budgets} setBudgets={setBudgets} />
+        )}
+        {tab === "histo" && (
+          <Historique calc={calc} depenses={depenses} remboursements={remboursements} history={history} setHistory={setHistory} />
+        )}
+        {tab === "reglages" && (
+          <Reglages revenus={revenus} setRevenus={setRevenus} charges={charges} setCharges={setCharges}
+            budgets={budgets} setBudgets={setBudgets} setDepenses={setDepenses}
+            allData={{ config: { revenus, charges }, depenses, remboursements, plan: { matelas, provisions, budgets, enveloppesMode: envMode }, history, solde }}
+            onRestore={(d) => {
+              if (d.config) { setRevenus(d.config.revenus || []); setCharges(d.config.charges || []); }
+              if (d.depenses) setDepenses(d.depenses);
+              if (d.remboursements) setRemboursements(d.remboursements);
+              if (d.plan) { setMatelas(d.plan.matelas || { objectif: 0, cumul: 0, mensualite: 0 }); setProvisions(d.plan.provisions || []); setBudgets(d.plan.budgets || {}); setEnvMode(!!d.plan.enveloppesMode); }
+              if (d.history) setHistory(d.history);
+              if (d.solde) setSolde(d.solde);
+            }} />
+        )}
+
+        <footer className="pb-foot">Tes chiffres sont enregistrés. Tu les retrouves à chaque ouverture.</footer>
+      </div>
+    </div>
+  );
+}
+
+// ── voyant ──────────────────────────────────────────────────
+function Lamp({ etat }) {
+  const map = { vert: ["#46C08A","VERT"], orange: ["#F2B441","ATTENTION"], rouge: ["#F0584E","ROUGE"], structurel: ["#F0584E","ALERTE"] };
+  const [c, l] = map[etat] || map.vert;
+  return (
+    <div className="pb-lamp">
+      <span className="pb-dot" style={{ background: c, boxShadow: `0 0 12px ${c}` }} />
+      <span className="pb-lamp-l" style={{ color: c }}>{l}</span>
+    </div>
+  );
+}
+
+const VERDICTS = {
+  vert: "Dans le vert. Tiens le rythme.",
+  orange: "Ça serre. Lève le pied sur les variables.",
+  rouge: "Dans le rouge ce mois-ci. Faut couper quelque part.",
+  structurel: "Tes charges + mises de côté dépassent tes revenus. Y'a un poste à revoir.",
+};
+
+// ── tableau de bord ─────────────────────────────────────────
+function Board({ calc, depenses, setDepenses, solde, setSolde, history, bilanSeen, setBilanSeen, setTab }) {
+  const { etat, parJour, reste, enveloppe, joursRestants, depenseNette, remboursement, rythmeConseille,
+    resteProjete, totalRevenus, totalCharges, engagements, epargne, basculeDate, tientLeMois } = calc;
+  const couleur = etat === "vert" ? "#46C08A" : etat === "orange" ? "#F2B441" : "#F0584E";
+  const pacePct = enveloppe > 0 ? Math.min(100, (Math.max(0, depenseNette) / enveloppe) * 100) : 100;
+  const idealPct = enveloppe > 0 ? Math.min(100, (rythmeConseille / enveloppe) * 100) : 0;
+  const enRetard = depenseNette > rythmeConseille;
+
+  // bilan du dernier mois clôturé, pas encore vu
+  const pastKeys = Object.keys(history).filter((k) => k < calc.ck).sort();
+  const lastClosed = pastKeys.length ? pastKeys[pastKeys.length - 1] : null;
+  const showBilan = lastClosed && bilanSeen !== lastClosed;
+
+  return (
+    <div className="pb-page">
+      {showBilan && (
+        <BilanCard mois={lastClosed} history={history} onClose={() => setBilanSeen(lastClosed)} onVoir={() => { setBilanSeen(lastClosed); setTab("histo"); }} />
+      )}
+
+      <section className="pb-hero" style={{ borderColor: couleur + "55" }}>
+        <div className="pb-hero-top">
+          <span className="pb-k">À DÉPENSER PAR JOUR</span>
+          <span className="pb-k">{joursRestants} j restants</span>
+        </div>
+        <div className="pb-big" style={{ color: couleur }}>{eur(parJour)}</div>
+        <div className="pb-verdict" style={{ color: couleur }}>{VERDICTS[etat]}</div>
+        <div className="pb-hero-sub">
+          Reste à vivre : <b style={{ color: reste < 0 ? "#F0584E" : "var(--text)" }}>{eur(reste)}</b> sur {eur(enveloppe)} d'enveloppe
+        </div>
+        {remboursement > 0 && (
+          <div className="pb-hero-remb">+ {eur(remboursement)} de remboursements rendus à ton budget ce mois</div>
+        )}
+      </section>
+
+      {enveloppe > 0 && (
+        <section className="pb-card">
+          <div className="pb-card-h">
+            <span>Rythme du mois</span>
+            <span className={enRetard ? "pb-flag warn" : "pb-flag ok"}>{enRetard ? "trop rapide" : "tenu"}</span>
+          </div>
+          <div className="pb-bar">
+            <div className="pb-bar-fill" style={{ width: pacePct + "%", background: enRetard ? "#F0584E" : "#46C08A" }} />
+            <div className="pb-bar-mark" style={{ left: idealPct + "%" }} />
+          </div>
+          <div className="pb-bar-legend">
+            <span>Dépensé net {eur0(depenseNette)}</span>
+            <span className="pb-muted">| repère conseillé {eur0(rythmeConseille)}</span>
+          </div>
+          <div className="pb-proj">
+            À ce rythme, tu finis le mois à <b style={{ color: resteProjete < 0 ? "#F0584E" : "#46C08A" }}>{eur(resteProjete)}</b>
+          </div>
+          <div className="pb-bascule" style={{ color: tientLeMois ? "#46C08A" : "#F0584E" }}>
+            {reste <= 0
+              ? "Tu es déjà à sec sur ce mois."
+              : tientLeMois
+                ? "Tu tiens jusqu'à la fin du mois à ce rythme."
+                : `À ce rythme, tu es à sec le ${basculeDate.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}.`}
+          </div>
+        </section>
+      )}
+
+      <div className="pb-grid2">
+        <div className="pb-stat"><span className="pb-k">Revenus</span><span className="pb-stat-v">{eur0(totalRevenus)}</span></div>
+        <div className="pb-stat"><span className="pb-k">Charges fixes</span><span className="pb-stat-v">{eur0(totalCharges)}</span></div>
+        <div className="pb-stat"><span className="pb-k">Mis de côté / mois</span><span className="pb-stat-v" style={{ color: "#7FC9D0" }}>{eur0(engagements)}</span></div>
+        <div className="pb-stat"><span className="pb-k">Épargne totale</span><span className="pb-stat-v" style={{ color: "#7FE0B4" }}>{eur0(epargne)}</span></div>
+      </div>
+
+      <SoldeCard calc={calc} solde={solde} setSolde={setSolde} />
+      <ScanTicket depenses={depenses} setDepenses={setDepenses} />
+      <QuickAdd depenses={depenses} setDepenses={setDepenses} />
+    </div>
+  );
+}
+
+// ── carte solde réel du compte ──────────────────────────────
+function SoldeCard({ calc, solde, setSolde }) {
+  const [open, setOpen] = useState(false);
+  const actif = (solde.montant || 0) !== 0 || (solde.date || "") !== "";
+  const restantVar = Math.max(0, (calc.dailyPace || 0) * calc.joursRestants);
+  const projete = (solde.montant || 0) + (solde.revenusAVenir || 0) - (solde.chargesAVenir || 0) - restantVar;
+  const seuil = -(solde.decouvert || 0);
+  const danger = projete < seuil;
+  const set = (champ, val) => setSolde({ ...solde, [champ]: parseNum(val) });
+
+  return (
+    <section className="pb-card">
+      <div className="pb-card-h" onClick={() => setOpen(!open)} style={{ cursor: "pointer", marginBottom: actif ? 12 : 0 }}>
+        <span>Solde du compte</span>
+        {actif
+          ? <span className="pb-stat-v" style={{ color: danger ? "#F0584E" : "#46C08A" }}>fin de mois ≈ {eur0(projete)}</span>
+          : <span className="pb-muted" style={{ fontSize: 13 }}>configurer ▾</span>}
+      </div>
+      {actif && !open && (
+        <div className="pb-bascule" style={{ color: danger ? "#F0584E" : "#46C08A", paddingTop: 0 }}>
+          {danger ? "Attention : tu risques de passer dans le rouge à la banque." : "Tu finis le mois dans le vert sur ton compte."}
+        </div>
+      )}
+      {open && (
+        <div>
+          <p className="pb-note" style={{ marginTop: 0 }}>Entre ce que t'affiche ta banque aujourd'hui, plus ce qui doit encore tomber d'ici la fin du mois. L'appli projette ton solde de fin de mois en y ajoutant tes dépenses variables au rythme actuel.</p>
+          <div className="pb-setrow"><label>Solde actuel du compte</label><div className="pb-amtwrap"><input className="pb-in pb-in-amt" inputMode="decimal" value={solde.montant || ""} onChange={(e) => set("montant", e.target.value)} /><span className="pb-euro sm">€</span></div></div>
+          <div className="pb-setrow"><label>Revenus encore à venir ce mois</label><div className="pb-amtwrap"><input className="pb-in pb-in-amt" inputMode="decimal" value={solde.revenusAVenir || ""} onChange={(e) => set("revenusAVenir", e.target.value)} /><span className="pb-euro sm">€</span></div></div>
+          <div className="pb-setrow"><label>Charges encore à prélever</label><div className="pb-amtwrap"><input className="pb-in pb-in-amt" inputMode="decimal" value={solde.chargesAVenir || ""} onChange={(e) => set("chargesAVenir", e.target.value)} /><span className="pb-euro sm">€</span></div></div>
+          <div className="pb-setrow"><label>Découvert autorisé</label><div className="pb-amtwrap"><input className="pb-in pb-in-amt" inputMode="decimal" value={solde.decouvert || ""} onChange={(e) => set("decouvert", e.target.value)} /><span className="pb-euro sm">€</span></div></div>
+          <button className="pb-mini" onClick={() => setSolde({ ...solde, revenusAVenir: Math.round(calc.totalRevenus), chargesAVenir: Math.round(calc.totalCharges) })}>
+            Préremplir avec mes revenus/charges du mois
+          </button>
+          <div className="pb-soldeproj">
+            <span>Solde projeté fin de mois</span>
+            <b style={{ color: danger ? "#F0584E" : "#46C08A" }}>{eur(projete)}</b>
+          </div>
+          <p className="pb-note" style={{ marginBottom: 0 }}>Estimation : {eur0(restantVar)} de dépenses variables restantes prises en compte au rythme actuel.</p>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// ── carte bilan de fin de mois ──────────────────────────────
+function bilanTexte(mois, history) {
+  const m = history[mois];
+  if (!m) return { reste: 0, conseil: "" };
+  const reste = m.revenus - m.charges - m.depense;
+  const autres = Object.keys(history).filter((k) => k !== mois);
+  const moyDep = autres.length ? autres.reduce((s, k) => s + history[k].depense, 0) / autres.length : null;
+  let conseil;
+  if (reste < 0) conseil = "Mois fini dans le rouge. Vise un poste à couper le mois prochain (provisions, sorties).";
+  else if (moyDep !== null && m.depense > moyDep * 1.1) conseil = `Tu as dépensé ${eur0(m.depense - moyDep)} de plus que ta moyenne. Mois un peu plus chargé que d'habitude.`;
+  else if (reste > 0) conseil = `Bien joué, tu as fini avec ${eur0(reste)} de marge. Tu peux en basculer une partie sur ton matelas.`;
+  else conseil = "Mois bouclé pile à l'équilibre.";
+  return { reste, conseil };
+}
+function BilanCard({ mois, history, onClose, onVoir }) {
+  const { reste, conseil } = bilanTexte(mois, history);
+  return (
+    <section className="pb-card pb-bilan">
+      <div className="pb-card-h">
+        <span>Bilan · {labelMonth(mois)}</span>
+        <button className="pb-del" onClick={onClose} aria-label="Fermer">×</button>
+      </div>
+      <div className="pb-bilan-reste" style={{ color: reste < 0 ? "#F0584E" : "#46C08A" }}>
+        {reste < 0 ? `Terminé à ${eur0(reste)}` : `Terminé avec ${eur0(reste)} de marge`}
+      </div>
+      <p className="pb-bilan-conseil">{conseil}</p>
+      <button className="pb-ghost" onClick={onVoir}>Voir le détail</button>
+    </section>
+  );
+}
+
+// ── import de tickets (photos depuis la galerie) ────────────
+function ScanTicket({ depenses, setDepenses }) {
+  const [phase, setPhase] = useState("idle");
+  const [draft, setDraft] = useState(null);
+  const [errMsg, setErrMsg] = useState("");
+  const [pos, setPos] = useState(0);
+  const [total, setTotal] = useState(0);
+  const pendingRef = useRef([]);
+  const totalRef = useRef(0);
+  const fileRef = useRef(null);
+
+  const pick = () => fileRef.current && fileRef.current.click();
+
+  const processFile = async (file) => {
+    setPhase("reading"); setErrMsg("");
+    try {
+      const b64 = await toJpegB64(file);
+      const data = await analyserTicket(b64);
+      const cat = CATS.find((c) => c.id === data.categorie) ? data.categorie : "courses";
+      let iso = new Date().toISOString();
+      if (data.date) { const d = new Date(data.date); if (!isNaN(d.getTime())) iso = d.toISOString(); }
+      setDraft({ montant: data.montant > 0 ? String(data.montant).replace(".", ",") : "", marchand: data.marchand || "", categorie: cat, date: iso });
+      setPhase("review");
+    } catch (_) {
+      setErrMsg("Je n'ai pas réussi à lire ce ticket. Passe au suivant, ou réimporte une photo plus nette.");
+      setPhase("error");
+    }
+  };
+  const nextOne = () => {
+    const file = pendingRef.current.shift();
+    if (!file) { setPhase("idle"); setDraft(null); setTotal(0); setPos(0); return; }
+    setPos(totalRef.current - pendingRef.current.length);
+    processFile(file);
+  };
+  const onFiles = (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    pendingRef.current = files; totalRef.current = files.length; setTotal(files.length);
+    nextOne();
+  };
+  const valider = () => {
+    const m = parseNum(draft.montant);
+    if (m <= 0) return;
+    setDepenses([{ id: uid(), date: draft.date, categorie: draft.categorie, montant: m, label: draft.marchand.trim() }, ...depenses]);
+    nextOne();
+  };
+  const stop = () => { pendingRef.current = []; setPhase("idle"); setDraft(null); setErrMsg(""); setTotal(0); setPos(0); };
+  const reste = () => pendingRef.current.length;
+
+  return (
+    <section className="pb-card pb-scan">
+      <input ref={fileRef} type="file" accept="image/*" multiple style={{ display: "none" }} onChange={onFiles} />
+      {phase === "idle" && (
+        <button className="pb-scanbtn" onClick={pick}>
+          <PhotoIcon />
+          <span><b>Importer des tickets</b><em>Une ou plusieurs photos → total, magasin et catégorie lus tout seuls</em></span>
+        </button>
+      )}
+      {phase === "reading" && (
+        <div className="pb-reading"><span className="pb-spin" /><span>Lecture du ticket{total > 1 ? ` ${pos}/${total}` : ""}…</span></div>
+      )}
+      {phase === "error" && (
+        <div className="pb-scanerr">
+          <p>{errMsg}</p>
+          <div className="pb-review-act">
+            <button className="pb-ghost" onClick={stop}>Arrêter</button>
+            {reste() > 0 && <button className="pb-add" onClick={nextOne}>Ticket suivant</button>}
+          </div>
+        </div>
+      )}
+      {phase === "review" && draft && (
+        <div className="pb-review">
+          <div className="pb-card-h"><span>Ticket lu — vérifie et valide{total > 1 ? ` · ${pos}/${total}` : ""}</span></div>
+          <div className="pb-review-amt">
+            <input className="pb-bigin" inputMode="decimal" placeholder="0" value={draft.montant}
+              onChange={(e) => setDraft({ ...draft, montant: e.target.value })} /><span>€</span>
+          </div>
+          <input className="pb-in" placeholder="Magasin" value={draft.marchand}
+            onChange={(e) => setDraft({ ...draft, marchand: e.target.value })} style={{ width: "100%", marginBottom: 12 }} />
+          <div className="pb-chips">
+            {CATS.map((c) => (
+              <button key={c.id} className={"pb-chip" + (draft.categorie === c.id ? " on" : "")}
+                style={draft.categorie === c.id ? { borderColor: c.color, color: c.color } : {}}
+                onClick={() => setDraft({ ...draft, categorie: c.id })}>
+                <span className="pb-chip-dot" style={{ background: c.color }} />{c.label}
+              </button>
+            ))}
+          </div>
+          <div className="pb-review-act">
+            {total > 1 ? <button className="pb-ghost" onClick={nextOne}>Passer</button>
+              : <button className="pb-ghost" onClick={pick}>Autre photo</button>}
+            <button className="pb-add" onClick={valider}>Valider{reste() > 0 ? " · suivant" : ""}</button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function PhotoIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2.5" /><circle cx="8.5" cy="8.5" r="1.6" /><path d="M21 15l-5-5L5 21" />
+    </svg>
+  );
+}
+
+// ── ajout rapide ────────────────────────────────────────────
+function QuickAdd({ depenses, setDepenses }) {
+  const [cat, setCat] = useState("courses");
+  const [montant, setMontant] = useState("");
+  const [label, setLabel] = useState("");
+  const [date, setDate] = useState(todayInput());
+  const add = () => {
+    const m = parseNum(montant);
+    if (m <= 0) return;
+    setDepenses([{ id: uid(), date: inputToISO(date), categorie: cat, montant: m, label: label.trim() }, ...depenses]);
+    setMontant(""); setLabel(""); setDate(todayInput());
+  };
+  return (
+    <section className="pb-card">
+      <div className="pb-card-h"><span>Noter une dépense</span></div>
+      <div className="pb-chips">
+        {CATS.map((c) => (
+          <button key={c.id} className={"pb-chip" + (cat === c.id ? " on" : "")}
+            style={cat === c.id ? { borderColor: c.color, color: c.color } : {}} onClick={() => setCat(c.id)}>
+            <span className="pb-chip-dot" style={{ background: c.color }} />{c.label}
+          </button>
+        ))}
+      </div>
+      <div className="pb-addrow">
+        <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={montant}
+          onChange={(e) => setMontant(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
+        <span className="pb-euro">€</span>
+        <input className="pb-in" placeholder="Note (option)" value={label}
+          onChange={(e) => setLabel(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
+        <button className="pb-add" onClick={add}>Ajouter</button>
+      </div>
+      <div className="pb-addrow" style={{ marginTop: 8 }}>
+        <label className="pb-minilbl" style={{ flex: "none" }}>Date</label>
+        <input className="pb-in" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ flex: "none", width: 160 }} />
+      </div>
+    </section>
+  );
+}
+
+// ── dépenses du mois ────────────────────────────────────────
+function Depenses({ calc, depenses, setDepenses, budgets }) {
+  const { moisCourant, parCat, depense, remboursement, rembParCat, depenseNette } = calc;
+  const cats = CATS.filter((c) => parCat[c.id]).sort((a, b) => parCat[b.id] - parCat[a.id]);
+  const avecBudget = CATS.filter((c) => (budgets[c.id] || 0) > 0);
+
+  return (
+    <div className="pb-page">
+      {avecBudget.length > 0 && (
+        <section className="pb-card">
+          <div className="pb-card-h"><span>Enveloppes par poste</span></div>
+          <div className="pb-catlist">
+            {avecBudget.map((c) => {
+              const b = budgets[c.id] || 0;
+              const d = Math.max(0, (parCat[c.id] || 0) - (rembParCat[c.id] || 0));
+              const pct = b > 0 ? Math.min(100, (d / b) * 100) : 0;
+              const over = d > b;
+              return (
+                <div key={c.id} className="pb-catrow">
+                  <div className="pb-catrow-top">
+                    <span><span className="pb-chip-dot" style={{ background: c.color }} /> {c.label}</span>
+                    <span className="pb-mono" style={{ color: over ? "#F0584E" : "var(--text)" }}>{eur(d)} <span className="pb-muted">/ {eur0(b)}</span></span>
+                  </div>
+                  <div className="pb-catbar"><div style={{ width: pct + "%", background: over ? "#F0584E" : c.color }} /></div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Total net ce mois</span><span className="pb-stat-v">{eur(depenseNette)}</span></div>
+        {remboursement > 0 && (
+          <p className="pb-sub" style={{ marginTop: -6 }}>{eur(depense)} dépensé − {eur(remboursement)} remboursé</p>
+        )}
+        {cats.length === 0 ? (
+          <p className="pb-empty">Rien de noté ce mois-ci. Ajoute tes dépenses depuis le tableau.</p>
+        ) : (
+          <div className="pb-catlist">
+            {cats.map((c) => {
+              const v = parCat[c.id]; const pct = (v / depense) * 100;
+              return (
+                <div key={c.id} className="pb-catrow">
+                  <div className="pb-catrow-top">
+                    <span><span className="pb-chip-dot" style={{ background: c.color }} /> {c.label}</span>
+                    <span className="pb-mono">{eur(v)}</span>
+                  </div>
+                  <div className="pb-catbar"><div style={{ width: pct + "%", background: c.color }} /></div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Historique du mois</span></div>
+        {moisCourant.length === 0 ? (<p className="pb-empty">Aucune ligne pour l'instant.</p>) : (
+          <ul className="pb-list">
+            {moisCourant.slice().sort((a, b) => new Date(b.date) - new Date(a.date)).map((d) => (
+              <DepenseItem key={d.id} d={d}
+                onSave={(nd) => setDepenses(depenses.map((x) => (x.id === d.id ? nd : x)))}
+                onDelete={() => setDepenses(depenses.filter((x) => x.id !== d.id))} />
+            ))}
+          </ul>
+        )}
+        <p className="pb-note" style={{ marginBottom: 0, marginTop: 10 }}>Touche une ligne pour corriger le montant, la catégorie ou la date.</p>
+      </section>
+    </div>
+  );
+}
+
+// ── ligne de dépense éditable ───────────────────────────────
+function DepenseItem({ d, onSave, onDelete }) {
+  const [open, setOpen] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const [montant, setMontant] = useState(String(d.montant).replace(".", ","));
+  const [cat, setCat] = useState(d.categorie);
+  const [label, setLabel] = useState(d.label || "");
+  const [date, setDate] = useState(isoToInput(d.date));
+  const c = catOf(d.categorie);
+  const dt = new Date(d.date);
+
+  const enregistrer = () => {
+    const m = parseNum(montant);
+    if (m <= 0) return;
+    onSave({ ...d, montant: m, categorie: cat, label: label.trim(), date: inputToISO(date) });
+    setOpen(false); setConfirm(false);
+  };
+
+  if (!open) {
+    return (
+      <li className="pb-li" onClick={() => setOpen(true)} style={{ cursor: "pointer" }}>
+        <span className="pb-chip-dot" style={{ background: c.color }} />
+        <div className="pb-li-main">
+          <span className="pb-li-lbl">{d.label || c.label}</span>
+          <span className="pb-li-meta">{c.label} · {dt.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" })}</span>
+        </div>
+        <span className="pb-mono">{eur(d.montant)}</span>
+      </li>
+    );
+  }
+  return (
+    <li className="pb-li-edit">
+      <div className="pb-chips">
+        {CATS.map((x) => (
+          <button key={x.id} className={"pb-chip" + (cat === x.id ? " on" : "")}
+            style={cat === x.id ? { borderColor: x.color, color: x.color } : {}} onClick={() => setCat(x.id)}>
+            <span className="pb-chip-dot" style={{ background: x.color }} />{x.label}
+          </button>
+        ))}
+      </div>
+      <div className="pb-addrow">
+        <input className="pb-in pb-in-amt" inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} />
+        <span className="pb-euro">€</span>
+        <input className="pb-in" placeholder="Note" value={label} onChange={(e) => setLabel(e.target.value)} />
+      </div>
+      <div className="pb-addrow" style={{ marginTop: 8 }}>
+        <input className="pb-in" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ flex: "none", width: 160 }} />
+      </div>
+      <div className="pb-review-act" style={{ marginTop: 10 }}>
+        {confirm ? (
+          <>
+            <button className="pb-ghost" onClick={() => setConfirm(false)}>Annuler</button>
+            <button className="pb-add" style={{ background: "#F0584E", color: "#fff" }} onClick={onDelete}>Confirmer la suppression</button>
+          </>
+        ) : (
+          <>
+            <button className="pb-ghost" onClick={() => setConfirm(true)} style={{ color: "#F0A39C", borderColor: "#F0584E44" }}>Supprimer</button>
+            <button className="pb-ghost" onClick={() => setOpen(false)}>Fermer</button>
+            <button className="pb-add" onClick={enregistrer}>Enregistrer</button>
+          </>
+        )}
+      </div>
+    </li>
+  );
+}
+
+// ── objectifs : matelas, provisions, week-end ───────────────
+function Objectifs({ calc, matelas, setMatelas, provisions, setProvisions, budgets, setBudgets }) {
+  const [topup, setTopup] = useState("");
+  const moisCharges = calc.totalCharges;
+  const matPct = matelas.objectif > 0 ? Math.min(100, (matelas.cumul / matelas.objectif) * 100) : 0;
+
+  const wkBudget = budgets.weekend || 0;
+  const wkSpent = calc.parCat.weekend || 0;
+  const wkPct = wkBudget > 0 ? Math.min(100, (wkSpent / wkBudget) * 100) : 0;
+
+  return (
+    <div className="pb-page">
+      {/* Matelas */}
+      <section className="pb-card">
+        <div className="pb-card-h">
+          <span>Matelas de sécurité</span>
+          <span className="pb-stat-v" style={{ color: "#7FE0B4" }}>{eur0(matelas.cumul)}</span>
+        </div>
+        <div className="pb-jauge"><div style={{ width: matPct + "%", background: "linear-gradient(90deg,#3FB97A,#7FE0B4)" }} /></div>
+        <div className="pb-bar-legend"><span>{matelas.objectif > 0 ? `Objectif ${eur0(matelas.objectif)}` : "Pas d'objectif fixé"}</span>
+          <span className="pb-muted">{matelas.objectif > 0 ? `${Math.round(matPct)}%` : ""}</span></div>
+
+        <div className="pb-setrow">
+          <label>Objectif</label>
+          <div className="pb-amtwrap">
+            <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={matelas.objectif || ""}
+              onChange={(e) => setMatelas({ ...matelas, objectif: parseNum(e.target.value) })} /><span className="pb-euro sm">€</span>
+          </div>
+        </div>
+        <button className="pb-mini" onClick={() => setMatelas({ ...matelas, objectif: Math.round(moisCharges) })}>
+          Viser 1 mois de charges ({eur0(moisCharges)})
+        </button>
+        <div className="pb-setrow">
+          <label>Mise de côté / mois</label>
+          <div className="pb-amtwrap">
+            <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={matelas.mensualite || ""}
+              onChange={(e) => setMatelas({ ...matelas, mensualite: parseNum(e.target.value) })} /><span className="pb-euro sm">€</span>
+          </div>
+        </div>
+        <p className="pb-note">Cette somme est mise de côté chaque mois (déduite de ton reste à vivre) et le matelas se remplit tout seul.</p>
+        <div className="pb-addrow" style={{ marginTop: 4 }}>
+          <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={topup} onChange={(e) => setTopup(e.target.value)} />
+          <span className="pb-euro">€</span>
+          <button className="pb-add" onClick={() => { const a = parseNum(topup); if (a > 0) { setMatelas({ ...matelas, cumul: (matelas.cumul || 0) + a }); setTopup(""); } }}>+ Ajouter au matelas</button>
+        </div>
+      </section>
+
+      {/* Provisions */}
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Provisions (grosses dépenses à venir)</span></div>
+        <p className="pb-note" style={{ marginTop: 0 }}>Un pot par dépense qui tombe d'un coup : assurance auto, contrôle technique, rentrée des garçons, Noël, anniversaires… Tu mets un peu chaque mois, l'argent est prêt le jour J.</p>
+        {provisions.length === 0 && <p className="pb-empty">Aucune provision. Ajoute ton premier pot ci-dessous.</p>}
+        {provisions.map((p) => (
+          <ProvisionItem key={p.id} p={p}
+            onChange={(np) => setProvisions(provisions.map((x) => (x.id === p.id ? np : x)))}
+            onDelete={() => setProvisions(provisions.filter((x) => x.id !== p.id))} />
+        ))}
+        <NewProvision onAdd={(np) => setProvisions([...provisions, np])} />
+      </section>
+
+      {/* Week-end enfants */}
+      <section className="pb-card">
+        <div className="pb-card-h">
+          <span>Budget week-ends · Ender & Angus</span>
+          <span className="pb-stat-v" style={{ color: wkSpent > wkBudget && wkBudget > 0 ? "#F0584E" : "var(--text)" }}>{eur0(wkSpent)}{wkBudget > 0 ? ` / ${eur0(wkBudget)}` : ""}</span>
+        </div>
+        {wkBudget > 0 && (<div className="pb-jauge"><div style={{ width: wkPct + "%", background: wkSpent > wkBudget ? "#F0584E" : "#46BFC0" }} /></div>)}
+        <p className="pb-note">Note tes dépenses de week-end de garde dans la catégorie « Week-end » et elles tombent ici. Fixe un budget mensuel pour pas que ça déborde.</p>
+        <div className="pb-setrow">
+          <label>Budget mensuel</label>
+          <div className="pb-amtwrap">
+            <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={budgets.weekend || ""}
+              onChange={(e) => setBudgets({ ...budgets, weekend: parseNum(e.target.value) })} /><span className="pb-euro sm">€</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function ProvisionItem({ p, onChange, onDelete }) {
+  const [open, setOpen] = useState(false);
+  const [val, setVal] = useState("");
+  const pct = p.objectif > 0 ? Math.min(100, (p.cumul / p.objectif) * 100) : 0;
+  return (
+    <div className="pb-prov">
+      <div className="pb-prov-top" onClick={() => setOpen(!open)}>
+        <div>
+          <div className="pb-prov-lbl">{p.label || "Provision"}</div>
+          <div className="pb-prov-meta">{eur0(p.mensualite)}/mois{p.echeance ? ` · échéance ${new Date(p.echeance).toLocaleDateString("fr-FR", { month: "short", year: "2-digit" })}` : ""}</div>
+        </div>
+        <div className="pb-mono" style={{ textAlign: "right" }}>{eur0(p.cumul)}{p.objectif > 0 ? <span className="pb-muted"> / {eur0(p.objectif)}</span> : null}</div>
+      </div>
+      <div className="pb-catbar" style={{ marginTop: 8 }}><div style={{ width: pct + "%", background: "#E0A33A" }} /></div>
+      {open && (
+        <div className="pb-prov-body">
+          <div className="pb-addrow">
+            <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={val} onChange={(e) => setVal(e.target.value)} />
+            <span className="pb-euro">€</span>
+            <button className="pb-mini2" onClick={() => { const a = parseNum(val); if (a > 0) { onChange({ ...p, cumul: (p.cumul || 0) + a }); setVal(""); } }}>+ Alimenter</button>
+            <button className="pb-mini2 danger" onClick={() => { const a = parseNum(val); if (a > 0) { onChange({ ...p, cumul: Math.max(0, (p.cumul || 0) - a) }); setVal(""); } }}>− J'ai payé</button>
+          </div>
+          <div className="pb-prov-edit">
+            <input className="pb-in" placeholder="Libellé" value={p.label} onChange={(e) => onChange({ ...p, label: e.target.value })} />
+            <div className="pb-amtwrap"><input className="pb-in pb-in-amt" inputMode="decimal" placeholder="€/mois" value={p.mensualite || ""} onChange={(e) => onChange({ ...p, mensualite: parseNum(e.target.value) })} /><span className="pb-euro sm">€</span></div>
+          </div>
+          <div className="pb-prov-edit">
+            <div className="pb-amtwrap" style={{ flex: 1 }}><input className="pb-in" inputMode="decimal" placeholder="Objectif (option)" value={p.objectif || ""} onChange={(e) => onChange({ ...p, objectif: parseNum(e.target.value) })} /></div>
+            <input className="pb-in" type="date" value={p.echeance || ""} onChange={(e) => onChange({ ...p, echeance: e.target.value })} />
+            <button className="pb-del" onClick={onDelete} aria-label="Supprimer">×</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function NewProvision({ onAdd }) {
+  const [label, setLabel] = useState("");
+  const [mens, setMens] = useState("");
+  const add = () => {
+    if (!label.trim() && parseNum(mens) <= 0) return;
+    onAdd({ id: uid(), label: label.trim() || "Provision", mensualite: parseNum(mens), objectif: 0, cumul: 0, echeance: "" });
+    setLabel(""); setMens("");
+  };
+  return (
+    <div className="pb-addrow" style={{ marginTop: 10 }}>
+      <input className="pb-in" placeholder="Nouveau pot (ex. Assurance auto)" value={label} onChange={(e) => setLabel(e.target.value)} />
+      <div className="pb-amtwrap"><input className="pb-in pb-in-amt" inputMode="decimal" placeholder="€/mois" value={mens} onChange={(e) => setMens(e.target.value)} /></div>
+      <button className="pb-add" onClick={add}>+</button>
+    </div>
+  );
+}
+
+// ── remboursements ──────────────────────────────────────────
+function Remboursements({ calc, remboursements, setRemboursements }) {
+  const [montant, setMontant] = useState("");
+  const [label, setLabel] = useState("");
+  const [cat, setCat] = useState("");
+  const [date, setDate] = useState(todayInput());
+  const { ck, remboursement } = calc;
+
+  const add = () => {
+    const m = parseNum(montant);
+    if (m <= 0) return;
+    setRemboursements([{ id: uid(), date: inputToISO(date), montant: m, label: label.trim(), categorie: cat }, ...remboursements]);
+    setMontant(""); setLabel(""); setDate(todayInput());
+  };
+  const moisCourant = remboursements.filter((r) => mkey(new Date(r.date)) === ck);
+
+  return (
+    <div className="pb-page">
+      <section className="pb-hero" style={{ borderColor: "#46C08A55" }}>
+        <div className="pb-hero-top"><span className="pb-k">REMBOURSÉ CE MOIS</span></div>
+        <div className="pb-big" style={{ color: "#7FE0B4" }}>+ {eur(remboursement)}</div>
+        <div className="pb-hero-sub">Cet argent remonte tout seul sur ton reste à vivre du mois.</div>
+      </section>
+
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Noter un remboursement</span></div>
+        <p className="pb-sub">Un pote qui te rend de l'argent, un retour en magasin, un rappel CAF… Tu peux le rattacher à un poste pour qu'il rembourse la bonne enveloppe, ou le laisser en « Général ».</p>
+        <div className="pb-chips">
+          <button className={"pb-chip" + (cat === "" ? " on" : "")} style={cat === "" ? { borderColor: "#7FE0B4", color: "#7FE0B4" } : {}} onClick={() => setCat("")}>
+            <span className="pb-chip-dot" style={{ background: "#7FE0B4" }} />Général
+          </button>
+          {CATS.map((c) => (
+            <button key={c.id} className={"pb-chip" + (cat === c.id ? " on" : "")}
+              style={cat === c.id ? { borderColor: c.color, color: c.color } : {}} onClick={() => setCat(c.id)}>
+              <span className="pb-chip-dot" style={{ background: c.color }} />{c.label}
+            </button>
+          ))}
+        </div>
+        <div className="pb-addrow">
+          <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={montant}
+            onChange={(e) => setMontant(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
+          <span className="pb-euro">€</span>
+          <input className="pb-in" placeholder="De quoi / de qui (option)" value={label}
+            onChange={(e) => setLabel(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} />
+          <button className="pb-add" style={{ background: "#7FE0B4" }} onClick={add}>Ajouter</button>
+        </div>
+        <div className="pb-addrow" style={{ marginTop: 8 }}>
+          <label className="pb-minilbl" style={{ flex: "none" }}>Date</label>
+          <input className="pb-in" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ flex: "none", width: 160 }} />
+        </div>
+      </section>
+
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Remboursements du mois</span></div>
+        {moisCourant.length === 0 ? (<p className="pb-empty">Aucun remboursement noté ce mois-ci.</p>) : (
+          <ul className="pb-list">
+            {moisCourant.slice().sort((a, b) => new Date(b.date) - new Date(a.date)).map((r) => (
+              <RembItem key={r.id} r={r}
+                onSave={(nr) => setRemboursements(remboursements.map((x) => (x.id === r.id ? nr : x)))}
+                onDelete={() => setRemboursements(remboursements.filter((x) => x.id !== r.id))} />
+            ))}
+          </ul>
+        )}
+        <p className="pb-note" style={{ marginBottom: 0, marginTop: 10 }}>Touche une ligne pour la modifier.</p>
+      </section>
+    </div>
+  );
+}
+
+function RembItem({ r, onSave, onDelete }) {
+  const [open, setOpen] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const [montant, setMontant] = useState(String(r.montant).replace(".", ","));
+  const [cat, setCat] = useState(r.categorie || "");
+  const [label, setLabel] = useState(r.label || "");
+  const [date, setDate] = useState(isoToInput(r.date));
+  const c = r.categorie ? catOf(r.categorie) : null;
+  const dt = new Date(r.date);
+
+  const enregistrer = () => {
+    const m = parseNum(montant);
+    if (m <= 0) return;
+    onSave({ ...r, montant: m, categorie: cat, label: label.trim(), date: inputToISO(date) });
+    setOpen(false); setConfirm(false);
+  };
+
+  if (!open) {
+    return (
+      <li className="pb-li" onClick={() => setOpen(true)} style={{ cursor: "pointer" }}>
+        <span className="pb-chip-dot" style={{ background: c ? c.color : "#7FE0B4" }} />
+        <div className="pb-li-main">
+          <span className="pb-li-lbl">{r.label || (c ? c.label : "Remboursement")}</span>
+          <span className="pb-li-meta">{c ? c.label : "Général"} · {dt.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" })}</span>
+        </div>
+        <span className="pb-mono" style={{ color: "#7FE0B4" }}>+ {eur(r.montant)}</span>
+      </li>
+    );
+  }
+  return (
+    <li className="pb-li-edit">
+      <div className="pb-chips">
+        <button className={"pb-chip" + (cat === "" ? " on" : "")} style={cat === "" ? { borderColor: "#7FE0B4", color: "#7FE0B4" } : {}} onClick={() => setCat("")}>
+          <span className="pb-chip-dot" style={{ background: "#7FE0B4" }} />Général
+        </button>
+        {CATS.map((x) => (
+          <button key={x.id} className={"pb-chip" + (cat === x.id ? " on" : "")}
+            style={cat === x.id ? { borderColor: x.color, color: x.color } : {}} onClick={() => setCat(x.id)}>
+            <span className="pb-chip-dot" style={{ background: x.color }} />{x.label}
+          </button>
+        ))}
+      </div>
+      <div className="pb-addrow">
+        <input className="pb-in pb-in-amt" inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} />
+        <span className="pb-euro">€</span>
+        <input className="pb-in" placeholder="De quoi / de qui" value={label} onChange={(e) => setLabel(e.target.value)} />
+      </div>
+      <div className="pb-addrow" style={{ marginTop: 8 }}>
+        <input className="pb-in" type="date" value={date} onChange={(e) => setDate(e.target.value)} style={{ flex: "none", width: 160 }} />
+      </div>
+      <div className="pb-review-act" style={{ marginTop: 10 }}>
+        {confirm ? (
+          <>
+            <button className="pb-ghost" onClick={() => setConfirm(false)}>Annuler</button>
+            <button className="pb-add" style={{ background: "#F0584E", color: "#fff" }} onClick={onDelete}>Confirmer la suppression</button>
+          </>
+        ) : (
+          <>
+            <button className="pb-ghost" onClick={() => setConfirm(true)} style={{ color: "#F0A39C", borderColor: "#F0584E44" }}>Supprimer</button>
+            <button className="pb-ghost" onClick={() => setOpen(false)}>Fermer</button>
+            <button className="pb-add" style={{ background: "#7FE0B4" }} onClick={enregistrer}>Enregistrer</button>
+          </>
+        )}
+      </div>
+    </li>
+  );
+}
+
+// ── historique ──────────────────────────────────────────────
+function Historique({ calc, depenses, remboursements, history, setHistory }) {
+  const [sel, setSel] = useState(null);
+  const live = { key: calc.ck, revenus: calc.totalRevenus, charges: calc.totalCharges, depense: calc.depenseNette, live: true };
+  const past = Object.entries(history).map(([key, v]) => ({ key, ...v })).sort((a, b) => (a.key < b.key ? 1 : -1));
+  const all = [live, ...past];
+  const maxDep = Math.max(1, ...all.map((m) => Math.abs(m.depense)));
+
+  const catForMonth = (key) => {
+    const acc = {};
+    depenses.filter((d) => mkey(new Date(d.date)) === key).forEach((d) => { acc[d.categorie] = (acc[d.categorie] || 0) + parseNum(d.montant); });
+    return acc;
+  };
+  const rembForMonth = (key) => remboursements.filter((r) => mkey(new Date(r.date)) === key).reduce((s, r) => s + parseNum(r.montant), 0);
+  const editPast = (key, champ, val) => setHistory({ ...history, [key]: { ...history[key], [champ]: parseNum(val) } });
+
+  return (
+    <div className="pb-page">
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Tes mois</span></div>
+        {all.map((m) => {
+          const reste = m.revenus - m.charges - m.depense;
+          const open = sel === m.key;
+          const cats = open ? catForMonth(m.key) : null;
+          const rembM = open ? rembForMonth(m.key) : 0;
+          return (
+            <div key={m.key} className="pb-histrow">
+              <div className="pb-hist-top" onClick={() => setSel(open ? null : m.key)}>
+                <div>
+                  <div className="pb-hist-mois">{labelMonth(m.key)} {m.live && <span className="pb-livetag">en cours</span>}</div>
+                  <div className="pb-hist-meta">Dépensé net {eur0(m.depense)} · reste <b style={{ color: reste < 0 ? "#F0584E" : "#46C08A" }}>{eur0(reste)}</b></div>
+                </div>
+                <div className="pb-histbar-wrap"><div className="pb-histbar"><div style={{ width: (Math.max(0, m.depense) / maxDep) * 100 + "%", background: reste < 0 ? "#F0584E" : "#5BB98C" }} /></div></div>
+              </div>
+              {open && (
+                <div className="pb-hist-detail">
+                  {Object.keys(cats).length === 0 ? <p className="pb-empty">Aucune dépense notée ce mois.</p> : (
+                    <div className="pb-catlist">
+                      {CATS.filter((c) => cats[c.id]).sort((a, b) => cats[b.id] - cats[a.id]).map((c) => (
+                        <div key={c.id} className="pb-catrow-top" style={{ fontSize: 13 }}>
+                          <span><span className="pb-chip-dot" style={{ background: c.color }} /> {c.label}</span>
+                          <span className="pb-mono">{eur(cats[c.id])}</span>
+                        </div>
+                      ))}
+                      {rembM > 0 && (
+                        <div className="pb-catrow-top" style={{ fontSize: 13 }}>
+                          <span style={{ color: "#7FE0B4" }}>Remboursements</span>
+                          <span className="pb-mono" style={{ color: "#7FE0B4" }}>+ {eur(rembM)}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {!m.live && (
+                    <>
+                      <div className="pb-bilan-inline">{bilanTexte(m.key, history).conseil}</div>
+                      <div className="pb-prov-edit" style={{ marginTop: 12 }}>
+                        <div className="pb-amtwrap" style={{ flex: 1 }}><label className="pb-minilbl">Revenus</label><input className="pb-in pb-in-amt" inputMode="decimal" value={m.revenus || ""} onChange={(e) => editPast(m.key, "revenus", e.target.value)} /></div>
+                        <div className="pb-amtwrap" style={{ flex: 1 }}><label className="pb-minilbl">Charges</label><input className="pb-in pb-in-amt" inputMode="decimal" value={m.charges || ""} onChange={(e) => editPast(m.key, "charges", e.target.value)} /></div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </section>
+      <p className="pb-foot" style={{ marginTop: 0 }}>Chaque mois s'archive tout seul au changement de mois.</p>
+    </div>
+  );
+}
+
+// ── réglages ────────────────────────────────────────────────
+function Reglages({ revenus, setRevenus, charges, setCharges, budgets, setBudgets, setDepenses, allData, onRestore }) {
+  return (
+    <div className="pb-page">
+      <LigneEditor titre="Revenus mensuels" sousTitre="Salaire, APL, prime d'activité, pension reçue…" items={revenus} setItems={setRevenus} accent="#46C08A" />
+      <LigneEditor titre="Charges fixes mensuelles" sousTitre="Loyer, crédit, assurances, énergie, pension versée…" items={charges} setItems={setCharges} accent="#F0584E" />
+
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Enveloppes par poste</span></div>
+        <p className="pb-note" style={{ marginTop: 0 }}>Fixe un budget mensuel par catégorie. Tu suis l'avancement dans l'onglet Dépenses. Laisse à 0 pour ne pas suivre un poste.</p>
+        <div className="pb-editlist">
+          {CATS.map((c) => (
+            <div key={c.id} className="pb-editrow">
+              <span className="pb-budlbl"><span className="pb-chip-dot" style={{ background: c.color }} /> {c.label}</span>
+              <div className="pb-amtwrap">
+                <input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={budgets[c.id] || ""}
+                  onChange={(e) => setBudgets({ ...budgets, [c.id]: parseNum(e.target.value) })} /><span className="pb-euro sm">€</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Sauvegarde allData={allData} onRestore={onRestore} />
+
+      <section className="pb-card">
+        <div className="pb-card-h"><span>Remise à zéro</span></div>
+        <button className="pb-reset" onClick={() => { if (window.confirm("Effacer toutes les dépenses notées ? Tes revenus, charges, provisions et matelas restent.")) setDepenses([]); }}>
+          Effacer toutes les dépenses
+        </button>
+      </section>
+    </div>
+  );
+}
+
+// ── sauvegarde / export / import ────────────────────────────
+function Sauvegarde({ allData, onRestore }) {
+  const [showImport, setShowImport] = useState(false);
+  const [texte, setTexte] = useState("");
+  const [msg, setMsg] = useState("");
+
+  const payload = () => JSON.stringify({ app: "PosteBudget", version: 1, date: new Date().toISOString(), data: allData });
+
+  const telecharger = () => {
+    try {
+      const blob = new Blob([payload()], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `budget-sauvegarde-${todayInput()}.json`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setMsg("Fichier de sauvegarde téléchargé.");
+    } catch (_) { setMsg("Téléchargement impossible — utilise « copier » à la place."); }
+  };
+  const copier = async () => {
+    try { await navigator.clipboard.writeText(payload()); setMsg("Sauvegarde copiée. Colle-la dans tes notes pour la garder."); }
+    catch (_) { setShowImport(true); setTexte(payload()); setMsg("Copie auto impossible : sélectionne le texte ci-dessous et copie-le."); }
+  };
+  const restaurer = () => {
+    try {
+      const obj = JSON.parse(texte);
+      const d = obj && obj.data ? obj.data : obj;
+      if (!d || (!d.depenses && !d.config)) { setMsg("Ce texte ne ressemble pas à une sauvegarde valide."); return; }
+      if (!window.confirm("Remplacer toutes tes données actuelles par cette sauvegarde ?")) return;
+      onRestore(d);
+      setMsg("Données restaurées."); setShowImport(false); setTexte("");
+    } catch (_) { setMsg("Texte illisible. Vérifie que tu as bien collé toute la sauvegarde."); }
+  };
+
+  return (
+    <section className="pb-card">
+      <div className="pb-card-h"><span>Sauvegarde de tes données</span></div>
+      <p className="pb-note" style={{ marginTop: 0 }}>Tes données vivent dans l'appli. Fais une sauvegarde de temps en temps : si tu changes de téléphone ou que quelque chose se perd, tu pourras tout récupérer.</p>
+      <div className="pb-review-act">
+        <button className="pb-ghost" onClick={copier}>Copier</button>
+        <button className="pb-add" onClick={telecharger}>Télécharger</button>
+      </div>
+      <button className="pb-ghost" style={{ marginTop: 8 }} onClick={() => { setShowImport(!showImport); setMsg(""); }}>
+        {showImport ? "Annuler la restauration" : "Restaurer une sauvegarde"}
+      </button>
+      {showImport && (
+        <div style={{ marginTop: 10 }}>
+          <textarea className="pb-in" style={{ width: "100%", minHeight: 110, fontFamily: "'JetBrains Mono',monospace", fontSize: 12 }}
+            placeholder="Colle ici le contenu de ta sauvegarde…" value={texte} onChange={(e) => setTexte(e.target.value)} />
+          <button className="pb-add" style={{ width: "100%", marginTop: 8 }} onClick={restaurer}>Restaurer ces données</button>
+        </div>
+      )}
+      {msg && <p className="pb-note" style={{ marginBottom: 0, color: "#7FE0B4" }}>{msg}</p>}
+    </section>
+  );
+}
+
+function LigneEditor({ titre, sousTitre, items, setItems, accent }) {
+  const total = items.reduce((s, i) => s + parseNum(i.montant), 0);
+  const maj = (id, champ, val) => setItems(items.map((i) => (i.id === id ? { ...i, [champ]: champ === "montant" ? parseNum(val) : val } : i)));
+  const supprimer = (id) => setItems(items.filter((i) => i.id !== id));
+  const ajouter = () => setItems([...items, { id: uid(), label: "", montant: 0 }]);
+  return (
+    <section className="pb-card">
+      <div className="pb-card-h"><span>{titre}</span><span className="pb-stat-v" style={{ color: accent }}>{eur0(total)}</span></div>
+      <p className="pb-sub">{sousTitre}</p>
+      <div className="pb-editlist">
+        {items.map((i) => (
+          <div key={i.id} className="pb-editrow">
+            <input className="pb-in" placeholder="Libellé" value={i.label} onChange={(e) => maj(i.id, "label", e.target.value)} />
+            <div className="pb-amtwrap"><input className="pb-in pb-in-amt" inputMode="decimal" placeholder="0" value={i.montant || ""} onChange={(e) => maj(i.id, "montant", e.target.value)} /><span className="pb-euro sm">€</span></div>
+            <button className="pb-del" onClick={() => supprimer(i.id)} aria-label="Supprimer">×</button>
+          </div>
+        ))}
+      </div>
+      <button className="pb-ghost" onClick={ajouter} style={{ borderColor: accent + "55", color: accent }}>+ Ajouter une ligne</button>
+    </section>
+  );
+}
+
+// ── styles ──────────────────────────────────────────────────
+function Styles() {
+  return (
+    <style>{`
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+.pb-root{
+  --ink:#0C1719; --panel:#13262B; --panel2:#193238; --line:#244149;
+  --text:#EAF2EF; --muted:#82A0A4; --amber:#F2A93B;
+  min-height:100%;
+  background:radial-gradient(900px 500px at 80% -10%, #173036 0%, transparent 60%), var(--ink);
+  color:var(--text); font-family:'Space Grotesk',system-ui,sans-serif;
+  padding:18px 14px 40px; box-sizing:border-box; -webkit-font-smoothing:antialiased;
+}
+.pb-root *{box-sizing:border-box;}
+.pb-shell{max-width:560px;margin:0 auto;}
+.pb-loading{max-width:560px;margin:80px auto;text-align:center;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.pb-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;}
+.pb-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2.5px;color:var(--muted);}
+.pb-month{font-size:24px;font-weight:700;text-transform:capitalize;margin-top:3px;letter-spacing:-.5px;}
+.pb-lamp{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);padding:7px 11px;border-radius:10px;flex:none;}
+.pb-dot{width:10px;height:10px;border-radius:50%;animation:pulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.pb-lamp-l{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1.5px;}
+.pb-tabs{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:12px;border:1px solid var(--line);margin-bottom:16px;overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none;}
+.pb-tabs::-webkit-scrollbar{display:none;}
+.pb-tab{flex:0 0 auto;padding:9px 13px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.18s;white-space:nowrap;}
+.pb-tab.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);}
+.pb-page{display:flex;flex-direction:column;gap:14px;}
+.pb-hero{background:linear-gradient(180deg,var(--panel) 0%,#0F2025 100%);border:1px solid var(--line);border-radius:18px;padding:20px;}
+.pb-hero-top{display:flex;justify-content:space-between;}
+.pb-k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--muted);}
+.pb-big{font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:700;line-height:1;margin:10px 0 6px;letter-spacing:-2px;}
+.pb-verdict{font-size:15px;font-weight:600;margin-bottom:14px;}
+.pb-hero-sub{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}
+.pb-hero-sub b{font-weight:700;font-family:'JetBrains Mono',monospace;}
+.pb-hero-remb{font-size:12.5px;color:#7FE0B4;margin-top:8px;font-weight:600;}
+.pb-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;}
+.pb-card-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;margin-bottom:12px;gap:10px;}
+.pb-stat-v{font-family:'JetBrains Mono',monospace;font-weight:700;}
+.pb-sub{font-size:12px;color:var(--muted);margin:-6px 0 12px;}
+.pb-note{font-size:12px;color:var(--muted);line-height:1.45;margin:10px 0;}
+.pb-flag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 8px;border-radius:6px;flex:none;}
+.pb-flag.ok{color:#46C08A;background:#46C08A1a;}
+.pb-flag.warn{color:#F0584E;background:#F0584E1a;}
+.pb-bar{position:relative;height:12px;background:var(--ink);border-radius:6px;overflow:hidden;border:1px solid var(--line);}
+.pb-bar-fill{height:100%;border-radius:6px;transition:width .4s ease;}
+.pb-bar-mark{position:absolute;top:-3px;width:2px;height:18px;background:var(--text);opacity:.85;}
+.pb-bar-legend{display:flex;gap:8px;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:8px;}
+.pb-muted{color:var(--muted);}
+.pb-proj{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:10px;}
+.pb-proj b{font-family:'JetBrains Mono',monospace;}
+.pb-bascule{font-size:13px;font-weight:600;margin-top:10px;border-top:1px solid var(--line);padding-top:10px;line-height:1.4;}
+.pb-soldeproj{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:600;}
+.pb-soldeproj b{font-family:'JetBrains Mono',monospace;font-size:18px;}
+.pb-bilan{border-color:#46C08A55;background:linear-gradient(180deg,#15302A 0%,var(--panel) 100%);}
+.pb-bilan-reste{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;margin:2px 0 8px;}
+.pb-bilan-conseil{font-size:13px;color:var(--text);line-height:1.45;margin:0 0 12px;}
+.pb-bilan-inline{font-size:12.5px;color:#9FE6C4;background:#46C08A12;border:1px solid #46C08A33;border-radius:8px;padding:8px 10px;margin-top:12px;line-height:1.4;}
+.pb-li-edit{padding:14px 0;border-top:1px solid var(--line);}
+.pb-li-edit:first-child{border-top:0;}
+.pb-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.pb-stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:6px;}
+.pb-stat .pb-stat-v{font-size:20px;}
+.pb-jauge{height:14px;background:var(--ink);border:1px solid var(--line);border-radius:7px;overflow:hidden;margin-bottom:8px;}
+.pb-jauge>div{height:100%;border-radius:7px;transition:width .4s;}
+.pb-setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;}
+.pb-setrow label{font-size:13px;color:var(--muted);}
+.pb-minilbl{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.pb-mini{width:100%;background:#46C08A14;border:1px solid #46C08A44;color:#7FE0B4;border-radius:9px;padding:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif;margin:4px 0 6px;}
+.pb-mini2{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif;flex:none;}
+.pb-mini2.danger{color:#F0A39C;border-color:#F0584E44;}
+.pb-prov{border-top:1px solid var(--line);padding:12px 0;}
+.pb-prov:first-of-type{border-top:0;}
+.pb-prov-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer;}
+.pb-prov-lbl{font-size:14px;font-weight:600;}
+.pb-prov-meta{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px;}
+.pb-prov-body{margin-top:12px;display:flex;flex-direction:column;gap:9px;}
+.pb-prov-edit{display:flex;gap:8px;align-items:center;}
+.pb-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.pb-chip{display:flex;align-items:center;gap:6px;background:var(--ink);border:1px solid var(--line);color:var(--muted);padding:7px 11px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:.15s;}
+.pb-chip.on{background:var(--panel2);}
+.pb-chip-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;}
+.pb-addrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.pb-in{flex:1;background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:var(--text);font-size:15px;font-family:'Space Grotesk',sans-serif;min-width:0;outline:none;transition:.15s;}
+.pb-in:focus{border-color:var(--amber);}
+.pb-in-amt{flex:none;width:92px;font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;}
+.pb-euro{color:var(--muted);font-family:'JetBrains Mono',monospace;margin-left:-4px;font-weight:700;}
+.pb-euro.sm{margin-left:0;}
+.pb-add{background:var(--amber);color:#1a1100;border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Space Grotesk',sans-serif;flex:none;}
+.pb-add:active{transform:translateY(1px);}
+.pb-catlist{display:flex;flex-direction:column;gap:12px;}
+.pb-catrow-top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;align-items:center;}
+.pb-catrow-top span:first-child{display:flex;align-items:center;gap:7px;}
+.pb-mono{font-family:'JetBrains Mono',monospace;font-weight:700;}
+.pb-catbar{height:8px;background:var(--ink);border-radius:5px;overflow:hidden;}
+.pb-catbar>div{height:100%;border-radius:5px;transition:width .4s;}
+.pb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
+.pb-li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);}
+.pb-li:first-child{border-top:0;}
+.pb-li-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.pb-li-lbl{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pb-li-meta{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.pb-del{background:transparent;border:0;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;width:28px;height:28px;border-radius:7px;flex:none;}
+.pb-del:hover{color:#F0584E;background:#F0584E1a;}
+.pb-editlist{display:flex;flex-direction:column;gap:9px;margin-bottom:12px;}
+.pb-editrow{display:flex;align-items:center;gap:8px;}
+.pb-budlbl{flex:1;display:flex;align-items:center;gap:8px;font-size:14px;}
+.pb-amtwrap{display:flex;align-items:center;gap:4px;flex:none;}
+.pb-ghost{width:100%;background:transparent;border:1px dashed var(--line);border-radius:10px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif;color:var(--muted);}
+.pb-reset{width:100%;background:#F0584E1a;border:1px solid #F0584E55;color:#F0584E;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Space Grotesk',sans-serif;}
+.pb-empty{color:var(--muted);font-size:13px;text-align:center;padding:12px 0;}
+.pb-foot{text-align:center;color:var(--muted);font-size:11px;margin-top:22px;font-family:'JetBrains Mono',monospace;letter-spacing:.3px;}
+.pb-histrow{border-top:1px solid var(--line);padding:13px 0;}
+.pb-histrow:first-of-type{border-top:0;}
+.pb-hist-top{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;}
+.pb-hist-mois{font-size:15px;font-weight:600;text-transform:capitalize;}
+.pb-hist-meta{font-size:12px;color:var(--muted);margin-top:3px;}
+.pb-hist-meta b{font-family:'JetBrains Mono',monospace;}
+.pb-histbar-wrap{flex:none;width:90px;}
+.pb-histbar{height:8px;background:var(--ink);border-radius:5px;overflow:hidden;}
+.pb-histbar>div{height:100%;border-radius:5px;}
+.pb-livetag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--amber);border:1px solid var(--amber);padding:1px 5px;border-radius:5px;margin-left:6px;vertical-align:middle;text-transform:uppercase;}
+.pb-hist-detail{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+.pb-scan{padding:14px;}
+.pb-scanbtn{width:100%;display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,#1C3A33 0%,#16302B 100%);border:1px solid #2C5A4A;color:#7FE0B4;border-radius:13px;padding:16px;cursor:pointer;text-align:left;font-family:'Space Grotesk',sans-serif;transition:.15s;}
+.pb-scanbtn:active{transform:translateY(1px);}
+.pb-scanbtn span{display:flex;flex-direction:column;gap:2px;}
+.pb-scanbtn b{font-size:16px;font-weight:700;color:#9FF0C8;}
+.pb-scanbtn em{font-style:normal;font-size:12px;color:#6FB597;}
+.pb-scanbtn svg{flex:none;}
+.pb-reading{display:flex;align-items:center;justify-content:center;gap:12px;padding:22px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:13px;}
+.pb-spin{width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--amber);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pb-scanerr{font-size:13px;color:var(--muted);}
+.pb-scanerr p{margin:4px 0 12px;}
+.pb-review{border:1px solid #5BB98C55;border-radius:12px;padding:14px;background:#12251f;margin:-2px;}
+.pb-review-amt{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:6px 0 14px;}
+.pb-bigin{width:170px;background:transparent;border:0;border-bottom:2px solid var(--line);color:#46C08A;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:42px;text-align:center;outline:none;padding:2px 0;}
+.pb-bigin:focus{border-color:#46C08A;}
+.pb-review-amt>span{font-family:'JetBrains Mono',monospace;font-size:24px;color:#46C08A;font-weight:700;}
+.pb-review-act{display:flex;gap:8px;margin-top:14px;}
+.pb-review-act .pb-ghost{flex:1;}
+.pb-review-act .pb-add{flex:2;}
+@media (prefers-reduced-motion:reduce){.pb-dot,.pb-spin{animation:none;} *{transition:none!important;}}
+@media (max-width:420px){.pb-big{font-size:44px;} .pb-add{padding:11px 13px;}}
+`}</style>
+  );
+}
+
+const _root = ReactDOM.createRoot(document.getElementById("root"));
+_root.render(<PosteBudget />);
+
+</script>
+</body>
+</html>
